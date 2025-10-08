@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Taniti Tourism Prototype</title>
+		<style>
+			body {
+				font-family: Arial, sans-serif;
+				margin: 0;
+				padding: 0;
+			}
+			header {
+				background: #2c3e50;
+				color: #fff;
+				padding: 15px;
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+			}
+			header nav a {
+				color: #fff;
+				margin: 0 10px;
+				text-decoration: none;
+			}
+			.hero {
+				background: #bdc3c7;
+				text-align: center;
+				padding: 80px 20px;
+			}
+			.hero h1 {
+				margin-bottom: 20px;
+			}
+			.btn {
+				background: #27ae60;
+				color: white;
+				padding: 10px 20px;
+				text-decoration: none;
+				border-radius: 5px;
+			}
+			.quick-links,
+			.section {
+				padding: 40px 20px;
+				text-align: center;
+			}
+			.links-grid {
+				display: flex;
+				justify-content: center;
+				gap: 20px;
+				flex-wrap: wrap;
+			}
+			.link-box {
+				border: 1px solid #ccc;
+				padding: 20px;
+				width: 150px;
+				background: #f4f4f4;
+				cursor: pointer;
+			}
+			footer {
+				background: #2c3e50;
+				color: #fff;
+				padding: 20px;
+				text-align: center;
+				margin-top: 40px;
+			}
+			.hidden {
+				display: none;
+			}
+		</style>
+	</head>
+	<body>
+		<header>
+			<div>Taniti Tourism</div>
+			<nav>
+				<a href="#home" onclick="showPage('home')">Home</a>
+				<a href="#things" onclick="showPage('things')">Things to Do</a>
+				<a href="#lodging" onclick="showPage('lodging')">Lodging</a>
+				<a href="#dining" onclick="showPage('dining')">Dining</a>
+				<a href="#plan" onclick="showPage('plan')">Plan Your Trip</a>
+			</nav>
+			<input type="text" placeholder="Search..." />
+		</header>
+
+		<!-- Home Page -->
+		<div id="home" class="page">
+			<div class="hero">
+				<h1>Welcome to Taniti</h1>
+				<a href="#plan" class="btn" onclick="showPage('plan')">Plan Your Trip</a>
+				<a href="#lodging" class="btn" onclick="showPage('lodging')">Book Now</a>
+			</div>
+
+			<div class="quick-links">
+				<h2>Quick Links</h2>
+				<div class="links-grid">
+					<div class="link-box" onclick="showPage('things')">Beaches</div>
+					<div class="link-box" onclick="showPage('things')">Rainforest</div>
+					<div class="link-box" onclick="showPage('things')">Volcano</div>
+					<div class="link-box" onclick="showPage('things')">Merriton Landing</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- Things to Do Page -->
+		<div id="things" class="page hidden">
+			<div class="section">
+				<h2>Things to Do</h2>
+				<div class="links-grid">
+					<div class="link-box">Beach Day <br /><button>Book Now</button></div>
+					<div class="link-box">Rainforest Tour <br /><button>Book Now</button></div>
+					<div class="link-box">Volcano Hike <br /><button>Book Now</button></div>
+					<div class="link-box">Nightlife at Merriton Landing <br /><button>Book Now</button></div>
+				</div>
+			</div>
+		</div>
+
+		<!-- Lodging Page -->
+		<div id="lodging" class="page hidden">
+			<div class="section">
+				<h2>Lodging Options</h2>
+				<div class="links-grid">
+					<div class="link-box">Hotel (from $120/night) <br /><button>Book</button></div>
+					<div class="link-box">Bed & Breakfast (from $90/night) <br /><button>Book</button></div>
+					<div class="link-box">Resort (from $200/night) <br /><button>Book</button></div>
+				</div>
+			</div>
+		</div>
+
+		<!-- Dining Page -->
+		<div id="dining" class="page hidden">
+			<div class="section">
+				<h2>Dining Options</h2>
+				<p>Local Cuisine | American-style | Pan-Asian</p>
+			</div>
+		</div>
+
+		<!-- Plan Page -->
+		<div id="plan" class="page hidden">
+			<div class="section">
+				<h2>Plan Your Trip</h2>
+				<p>Information about transportation, currency, safety, and FAQs.</p>
+			</div>
+		</div>
+
+		<footer>
+			<p>Contact | Social Media | Language Options</p>
+		</footer>
+
+		<script>
+			function showPage(pageId) {
+				document.querySelectorAll('.page').forEach((p) => p.classList.add('hidden'));
+				document.getElementById(pageId).classList.remove('hidden');
+			}
+		</script>
+	</body>
+</html>
